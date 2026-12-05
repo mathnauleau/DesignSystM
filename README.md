@@ -24,16 +24,20 @@ Here’s the current (and evolving) structure:
 ```bash
 designsystm/
 │
-├── data/                          # Design tokens, source of truth (Tokens Studio format)
-│   ├── global.json                # Primitives (core colors, dimensions, text styles, ...)
-│   ├── light.json                 # Light theme semantic tokens
-│   ├── dark.json                  # Dark theme semantic tokens
-│   ├── themes.json                # Theme definitions (light / dark = global + theme)
-│   ├── $metadata.json             # Token set order
-│   ├── style-dictionary.config.js # Style Dictionary build config
-│   └── dictionary/                # Hand-written foundations CSS
+├── data/                       # Design tokens: the single source of truth
+│   ├── global.json             # Primitives: raw colours, spacing, radius, borders, motion, breakpoints
+│   ├── light.json              # Light theme: semantic colours (text, background, action, ...)
+│   ├── dark.json               # Dark theme: the same names, dark values
+│   ├── typography.json         # Text styles: 12 roles, with screen and print sizes
+│   ├── aliases.json            # Old 0.1 token names → new names (removed in 0.3.0)
+│   ├── themes.json             # Theme definitions (light / dark = global + theme)
+│   ├── $metadata.json          # Token set order (Tokens Studio)
+│   ├── build-tokens.mjs        # Builds colours + foundations, one theme at a time
+│   ├── typography.config.mjs   # Style Dictionary config for the text styles
+│   ├── build-package.mjs       # Assembles the npm package in my-tokens/
+│   └── dictionary/             # Old hand-written foundations CSS (not built, outdated)
 │
-├── my-tokens/       # npm package @mathieu.nauleau/tokens (CSS custom properties)
+├── my-tokens/       # npm package @mathieu.nauleau/tokens (its CSS and JS are generated)
 │
 ├── components/      # One md file per component spec (start from _template.md)
 │
@@ -58,32 +62,53 @@ designsystm/
 
 **Prerequisites:** [Node.js](https://nodejs.org/) 22 or later and npm.
 
-Install [Style Dictionary](https://styledictionary.com/getting-started/installation/) (v4+):
+Install the build tools ([Style Dictionary](https://styledictionary.com) is a dev dependency, no global install needed):
 
 ```bash
-npm install -g style-dictionary
+npm install
 ```
+
+
+
+## 🔁 How it works
+
+Edit the JSON in `data/`, run the build, and every product gets the same tokens:
+
+```
+data/*.json  ──npm run build──▶  data/build/  ──▶  my-tokens/ (npm package)  ──▶  portfolio, CV, ...
+```
+
+- **Never edit generated CSS or JS.** `data/build/` and the package's CSS/JS are rebuilt from the JSON and aren't committed.
+- **Colours** have a light and a dark theme with the same names. Light is on `:root`; dark only overrides, under `.dark`.
+- **Text styles** are one set of roles (`display` … `caption`) with two size sets: **screen** (rem) for the web and **print** (pt) for the CV. Both use the same variable names, so CSS written for one works with the other.
 
 
 
 ## 💻 Useful command lines
 
-Build the tokens with Style Dictionary. The config lives in `data/`, so run it from there:
-
 ```bash
-cd data
-style-dictionary build --config style-dictionary.config.js
-style-dictionary build --config style-dictionary.config.js --verbose
+npm run build              # everything below, in order
+npm run build:tokens       # colours + foundations → data/build/css, data/build/js
+npm run build:typography   # text styles → data/build/typography
+npm run build:package      # assembles my-tokens/ from data/build
 ```
-
-This generates one file per theme and platform in `data/build/`:
 
 | Output | Contents |
 | --- | --- |
-| `build/css/light.css` | CSS variables: global + light |
-| `build/css/dark.css` | CSS variables: global + dark |
-| `build/js/light.js` | ES6 exports: global + light |
-| `build/js/dark.js` | ES6 exports: global + dark |
+| `data/build/css/light.css` | Colours and foundations, light theme, on `:root` |
+| `data/build/css/dark.css` | Dark colour overrides, on `.dark` |
+| `data/build/js/light.js`, `dark.js` | The same tokens as ES6 exports |
+| `data/build/typography/web.css` | Text styles, screen sizes |
+| `data/build/typography/cv.css` | Text styles, print sizes (CV layout px: 1px prints as 1pt) |
+| `my-tokens/tokens.css` | Web bundle: light + dark colours, foundations, screen text styles |
+| `my-tokens/cv.css` | Print bundle: light colours, foundations, print text styles |
+| `my-tokens/aliases.css` | Old 0.1 names pointing at the new ones |
+
+To publish the package (it rebuilds first, automatically):
+
+```bash
+cd my-tokens && npm publish --otp=<code>
+```
 
 
 
@@ -96,10 +121,11 @@ npm install @mathieu.nauleau/tokens
 ```
 
 ```css
-@import "@mathieu.nauleau/tokens/css";
+@import "@mathieu.nauleau/tokens/css";   /* web */
+@import "@mathieu.nauleau/tokens/cv";    /* print (CV) */
 ```
 
-See [my-tokens/README.md](my-tokens/README.md) for usage, theming, and the token list.
+See [my-tokens/README.md](my-tokens/README.md) for usage, dark mode, the token list and upgrading from 0.1.
 
 
 
