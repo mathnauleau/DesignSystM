@@ -1,96 +1,144 @@
 {
   "color": {
-    "primary": {
-      "light": {
-        "value": "{color.core.blue-100}",
-        "type": "color"
-      },
-      "default": {
-        "value": "{color.core.blue-110}",
-        "type": "color"
-      },
-      "dark": {
-        "value": "{color.core.blue-120}",
-        "type": "color"
-      }
-    },
-    "secondary": {
-      "light": {
-        "value": "{color.core.blue-40}",
-        "type": "color"
-      },
-      "default": {
-        "value": "{color.core.blue-30}",
-        "type": "color"
-      },
-      "dark": {
-        "value": "{color.core.blue-20}",
-        "type": "color"
-      }
-    },
-    "gray": {
-      "1": {
+    "neutral": {
+      "0": {
         "value": "{color.core.white}",
         "type": "color"
       },
-      "2": {
-        "value": "{color.core.gray-90}",
+      "50": {
+        "value": "{color.core.cream}",
         "type": "color"
       },
-      "3": {
-        "value": "{color.core.gray-80}",
+      "100": {
+        "value": "{color.core.slate.100}",
         "type": "color"
       },
-      "4": {
-        "value": "{color.core.gray-70}",
+      "200": {
+        "value": "{color.core.slate.200}",
         "type": "color"
       },
-      "5": {
-        "value": "{color.core.gray-60}",
+      "300": {
+        "value": "{color.core.slate.300}",
         "type": "color"
       },
-      "6": {
-        "value": "{color.core.gray-50}",
+      "400": {
+        "value": "{color.core.slate.400}",
         "type": "color"
       },
-      "7": {
-        "value": "{color.core.gray-40}",
+      "500": {
+        "value": "{color.core.slate.500}",
         "type": "color"
       },
-      "8": {
-        "value": "{color.core.gray-30}",
+      "600": {
+        "value": "{color.core.slate.600}",
         "type": "color"
       },
-      "9": {
-        "value": "{color.core.gray-20}",
+      "700": {
+        "value": "{color.core.slate.700}",
         "type": "color"
       },
-      "10": {
-        "value": "{color.core.gray-10}",
+      "800": {
+        "value": "{color.core.slate.800}",
+        "type": "color"
+      },
+      "900": {
+        "value": "{color.core.slate.900}",
         "type": "color"
       }
     },
-    "feedback": {
-      "critical": {
-        "value": "{color.core.orange-40}",
+    "brand": {
+      "primary-light": {
+        "value": "{color.core.navy.500}",
         "type": "color"
       },
-      "information": {
-        "value": "{color.core.blue-0}",
+      "primary": {
+        "value": "{color.core.navy.900}",
         "type": "color"
       },
-      "danger": {
-        "value": "{color.core.red-40}",
+      "primary-dark": {
+        "value": "{color.core.navy.950}",
+        "type": "color"
+      },
+      "accent-light": {
+        "value": "{color.core.blue.300}",
+        "type": "color"
+      },
+      "accent": {
+        "value": "{color.core.blue.500}",
+        "type": "color"
+      },
+      "accent-dark": {
+        "value": "{color.core.blue.700}",
         "type": "color"
       }
     },
-    "navigation": {
+    "accent": {
+      "purple": {
+        "value": "{color.core.purple.200}",
+        "type": "color"
+      }
+    },
+    "text": {
+      "primary": {
+        "value": "{color.core.navy.900}",
+        "type": "color"
+      },
+      "secondary": {
+        "value": "{color.core.slate.700}",
+        "type": "color"
+      },
+      "inverted": {
+        "value": "{color.core.white}",
+        "type": "color"
+      }
+    },
+    "background": {
+      "value": "{color.core.white}",
+      "type": "color"
+    },
+    "background-secondary": {
+      "value": "{color.core.slate.100}",
+      "type": "color"
+    },
+    "background-secondary-hover": {
+      "value": "{color.core.slate.300}",
+      "type": "color"
+    },
+    "border": {
+      "value": "{color.core.slate.100}",
+      "type": "color"
+    },
+    "action": {
       "default": {
-        "value": "{color.core.gray-0}",
+        "value": "{color.core.blue.500}",
+        "type": "color"
+      },
+      "active": {
+        "value": "{color.core.blue.700}",
+        "type": "color"
+      }
+    },
+    "nav": {
+      "default": {
+        "value": "{color.core.slate.100}",
         "type": "color"
       },
       "hover": {
-        "value": "{color.core.blue-5}",
+        "value": "{color.core.blue.100}",
+        "type": "color"
+      }
+    },
+    "status": {
+      "warning": {
+        "value": "{color.core.orange.500}",
+        "type": "color"
+      },
+      "info": {
+        "value": "{color.core.ocean.50}",
+        "type": "color"
+      },
+      "critical": {
+        "value": "{color.core.red.500}",
         "type": "color"
       }
     }
