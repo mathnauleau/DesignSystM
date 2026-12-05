@@ -1,0 +1,14 @@
+{
+  "name": "designsystm",
+  "private": true,
+  "description": "DesignSystM design tokens and build tooling.",
+  "scripts": {
+    "build": "npm run build:tokens && npm run build:typography && npm run build:package",
+    "build:tokens": "node data/build-tokens.mjs",
+    "build:typography": "cd data && style-dictionary build --config typography.config.mjs",
+    "build:package": "node data/build-package.mjs"
+  },
+  "devDependencies": {
+    "style-dictionary": "^5.8.0"
+  }
+}

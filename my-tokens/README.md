@@ -1,6 +1,8 @@
 # @mathieu.nauleau/tokens
 
-Design tokens from [DesignSystM](https://github.com/mathnauleau/DesignSystM) as CSS custom properties, with light and dark themes.
+Design tokens from [DesignSystM](https://github.com/mathnauleau/DesignSystM) as CSS custom properties: colours with light and dark themes, spacing, radius, motion, breakpoints and text styles. One system for the web and for print.
+
+The files are generated from the JSON in the repo's `data/` folder with [Style Dictionary](https://styledictionary.com). Don't edit them: change the JSON and rebuild.
 
 ## Install
 
@@ -8,40 +10,43 @@ Design tokens from [DesignSystM](https://github.com/mathnauleau/DesignSystM) as 
 npm install @mathieu.nauleau/tokens
 ```
 
-## Usage
+## Files
 
-Import once in your CSS (Vite, webpack, PostCSS):
+| Import | File | For |
+| --- | --- | --- |
+| `@mathieu.nauleau/tokens/css` | `tokens.css` | Web: light and dark colours, foundations, screen text styles |
+| `@mathieu.nauleau/tokens/cv` | `cv.css` | Print (CV): light colours, foundations, print text styles |
+| `@mathieu.nauleau/tokens/js/light` · `/js/dark` | `js/*.js` | The same tokens as JavaScript exports |
+
+Both CSS files use the **same variable names**. Only the sizes differ, so CSS written for one works with the other.
+
+## Usage
 
 ```css
 @import "@mathieu.nauleau/tokens/css";
+
+.card {
+  background: var(--color-background-secondary);
+  padding: var(--spacing-core-4);
+  border-radius: var(--border-radius-core-s);
+  transition: background var(--transition-duration-fast);
+}
+
+.card h2 {
+  font: var(--text-heading-2);
+  color: var(--color-text-primary);
+}
 ```
 
-Or load it from a CDN, no install needed:
+Or from a CDN, no install needed:
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mathieu.nauleau/tokens/tokens.css">
 ```
 
-Then use the variables:
+## Dark mode
 
-```css
-.button {
-  font: var(--font-label-button);
-  color: var(--color-text-inverted);
-  background: var(--color-action-default);
-  padding: var(--space-xsmall) var(--space-small);
-  border-radius: var(--border-radius-medium);
-  transition: background var(--transition-fast);
-}
-
-.button:active {
-  background: var(--color-action-active);
-}
-```
-
-## Theming
-
-Light is the default (on `:root`). Add the `dark` class to switch to dark. It redefines the color tokens, so components don't need to change:
+Light is the default, on `:root`. Add the `dark` class to switch: it overrides the colour tokens, so components don't change.
 
 ```html
 <html class="dark">
@@ -54,23 +59,61 @@ const dark = window.matchMedia("(prefers-color-scheme: dark)");
 document.documentElement.classList.toggle("dark", dark.matches);
 ```
 
-## Fonts
+## Text styles
 
-The tokens use **Inter** (body) and **Bricolage Grotesque** (display), but don't load them. Add them yourself, for example from Google Fonts:
+Each style has a `font` shorthand, plus its separate properties:
 
-```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Bricolage+Grotesque:wght@700&display=swap">
+```css
+h1 { font: var(--text-heading-1); }
+h1 { font-size: var(--text-heading-1-font-size); } /* one property only */
 ```
 
-## Tokens
+The `font` property can't carry letter spacing or case. Two styles need extra lines:
 
-All sizes are in `rem`, based on a 4px unit (`--base-unit: 0.25rem`).
+```css
+.eyebrow {
+  font: var(--text-overline);
+  letter-spacing: var(--text-overline-letter-spacing);
+  text-transform: var(--text-overline-text-transform);
+}
+.tagline {
+  font: var(--text-subtitle);
+  letter-spacing: var(--text-subtitle-letter-spacing);
+}
+```
 
-### Color
+| Style | Font, weight | Web | Print (CV) | Use |
+| --- | --- | --- | --- | --- |
+| `--text-display-lg` | Bricolage 800 | 56px (44px under 768px) | 32 | Hero headlines |
+| `--text-display` | Bricolage 800 | 40px | 24 | Page titles, CV title |
+| `--text-heading-1` | Bricolage 700 | 32px | 20 | |
+| `--text-heading-2` | Bricolage 700 | 24px | 16 | |
+| `--text-heading-3` | Bricolage 600 | 20px | 12 | Section headings, CV role titles |
+| `--text-subtitle` | Bricolage 600, tracked | 20px | 14 | Taglines, CV name |
+| `--text-overline` | Bricolage 700, tracked, uppercase | 14px | 12 | Section labels, CV section headings |
+| `--text-body-lg` | Inter 300 | 24px | 12 | Lead paragraphs |
+| `--text-body` | Inter 300 | 16px | 10 | Running text |
+| `--text-body-strong` | Inter 700 | 16px | 10 | Emphasis |
+| `--text-label` | Inter 500 | 16px | 10 | Buttons, UI labels |
+| `--text-caption` | Inter 300 | 14px | 8 | Small print |
+
+Each style's separate properties are `-font-family`, `-font-weight`, `-font-size`, `-line-height` and `-letter-spacing`, plus `-text-transform` on overline. The building blocks are also available: `--font-family-body` / `-display`, `--font-weight-light` … `-extrabold`, `--font-line-height-none` / `-tight` / `-normal` / `-relaxed`, `--font-letter-spacing-none` / `-wide`.
+
+Print sizes are in the CV's layout px: the CV prints its 595px-wide page zoomed onto A4, so 1px prints as 1pt.
+
+### Fonts
+
+The tokens name **Inter** and **Bricolage Grotesque** but don't load them. Add them yourself, for example:
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap">
+```
+
+## Colours
 
 | Group | Tokens |
 | --- | --- |
-| Neutral scale | `--color-neutral-0` → `--color-neutral-900` (0, 50, 100…900) |
+| Neutral scale | `--color-neutral-0` … `-900` (0, 50, 100 … 900) |
 | Brand | `--color-brand-primary`, `--color-brand-accent` (each with `-light` / `-dark`), `--color-accent-purple` |
 | Text | `--color-text-primary`, `--color-text-secondary`, `--color-text-inverted` |
 | Background | `--color-background`, `--color-background-secondary`, `--color-background-secondary-hover` |
@@ -78,48 +121,33 @@ All sizes are in `rem`, based on a 4px unit (`--base-unit: 0.25rem`).
 | Interactive | `--color-action-default`, `--color-action-active`, `--color-nav-default`, `--color-nav-hover` |
 | Status | `--color-status-warning`, `--color-status-info`, `--color-status-critical` |
 
-Use the semantic tokens (text, background, action…) in components. They're the ones that adapt to dark mode in a meaningful way.
+Use these in components: they switch with the theme. The raw palette they point to (`--color-core-slate-*`, `-navy-*`, `-blue-*`, `-ocean-*`…) is also available but doesn't change with the theme.
 
-### Typography
+## Foundations
 
-Shorthand `font` tokens (weight, size, line height, family):
-
-| Token | Size | Use |
-| --- | --- | --- |
-| `--font-display-1` | 56px (44px under 768px) | Hero headlines |
-| `--font-display-2` | 40px | Page titles |
-| `--font-heading-1` | 32px | |
-| `--font-heading-2` | 24px | |
-| `--font-heading-3` | 20px | Section headings |
-| `--font-body-regular-large` | 24px | Subheads |
-| `--font-body-regular` / `--font-body-bold` | 16px | Body text |
-| `--font-label` | 16px | Labels, overlines |
-| `--font-label-button` | 16px | Buttons |
-| `--font-caption` | 14px | Small text |
-
-Also available: `--font-family-body`, `--font-family-display`, `--font-size-12` → `--font-size-64`, `--line-height-small` / `-medium` / `-large`.
-
-### Space
-
-| Scale | Tokens |
+| Group | Tokens |
 | --- | --- |
-| T-shirt (8px steps) | `--space-xsmall` (8) · `--space-small` (16) · `--space-medium` (24) · `--space-large` (32) · `--space-xlarge` (40) · `--space-xxlarge` (64) · `--space-xxxlarge` (96) |
-| Numeric (px value in the name) | `--space-8`, `-16`, `-24`, `-32`, `-40`, `-48`, `-64`, `-72` |
-| Layout | `--space-section` (80px) |
+| Spacing | `--spacing-core-1` … `-48`: the number × 4px, e.g. `--spacing-core-4` = 1rem (16px) |
+| Border radius | `--border-radius-core-xs` 4px · `-s` 8px · `-m` 16px · `-l` 24px · `-xl` 32px · `-full` 9999px |
+| Border width | `--border-width-core-hairline` 0.5px · `-thin` 1px · `-thick` 2px · `-heavy` 4px |
+| Duration | `--transition-duration-instant` 0s · `-fastest` 0.1s · `-fast` 0.2s · `-normal` 0.3s · `-slow` 0.4s · `-slower` 0.5s |
+| Easing | `--transition-easing-linear`, `-ease`, `-ease-in`, `-ease-out`, `-ease-in-out`, `-bounce` |
+| Breakpoints | `--breakpoint-s` 544px · `-m` 768px · `-l` 1012px · `-xl` 1280px |
 
-### Border radius
+> CSS variables can't be used inside `@media` queries. Breakpoints are for reference or JS (`getComputedStyle`); write the px value in your media queries.
 
-`--border-radius-small` (4px) · `-medium` (8px) · `-large` (16px) · `-xlarge` (24px) · `-xxlarge` (32px) · `-circle` (9999px)
+## Upgrading from 0.1
 
-### Transition
+0.2.0 renames most tokens; colours and font families keep their names. To keep the old names working while you rename, import the aliases after the tokens:
 
-`--transition-faster` (0.1s) · `-fast` (0.2s) · `-normal` (0.3s) · `-slow` (0.4s) · `-slower` (0.5s)
+```css
+@import "@mathieu.nauleau/tokens/css";
+@import "@mathieu.nauleau/tokens/aliases"; /* remove once nothing uses a 0.1 name */
+```
 
-### Breakpoints
+Each alias points at its replacement, e.g. `--space-small: var(--spacing-core-4)`, so you can rename one file at a time. Spacing, radius, motion, breakpoints, font sizes and line heights give exactly the same values as 0.1. The text style shorthands (`--font-heading-1` …) follow the new styles: some weights and line heights change, and `--font-label` becomes the 14px overline.
 
-`--breakpoint-small` (544px) · `--breakpoint-medium` (768px) · `--breakpoint-large` (1012px)
-
-> CSS variables can't be used inside `@media` queries. These are for reference or JS (`getComputedStyle`). Write the px value in your media queries.
+The aliases are removed in 0.3.0. To find what's left to rename, search your CSS for the names in `aliases.css`.
 
 ## License
 

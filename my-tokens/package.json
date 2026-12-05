@@ -1,15 +1,27 @@
 {
     "name": "@mathieu.nauleau/tokens",
-    "version": "0.1.1",
-    "description": "Design tokens as CSS custom properties.",
+    "version": "0.2.0",
+    "description": "DesignSystM design tokens as CSS custom properties: colours (light and dark), spacing, radius, motion, breakpoints and text styles, for web and print.",
     "license": "MIT",
     "files": [
-        "tokens.css"
+        "tokens.css",
+        "aliases.css",
+        "cv.css",
+        "js/"
     ],
     "exports": {
-        "./css": "./tokens.css"
+        ".": "./tokens.css",
+        "./css": "./tokens.css",
+        "./aliases": "./aliases.css",
+        "./cv": "./cv.css",
+        "./js/light": "./js/light.js",
+        "./js/dark": "./js/dark.js",
+        "./package.json": "./package.json"
     },
     "publishConfig": {
         "access": "public"
+    },
+    "scripts": {
+        "prepublishOnly": "npm --prefix .. run build"
     }
 }
