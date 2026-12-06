@@ -41,7 +41,7 @@
         "heading-2": { "$value": "1.5rem", "$description": "24px" },
         "heading-3": { "$value": "1.25rem", "$description": "20px" },
         "subtitle": { "$value": "1.25rem", "$description": "20px" },
-        "overline": { "$value": "0.875rem", "$description": "14px" },
+        "overline": { "$value": "1rem", "$description": "16px" },
         "lead": { "$value": "1.5rem", "$description": "24px" },
         "body": { "$value": "1rem", "$description": "16px" },
         "label": { "$value": "1rem", "$description": "16px" },

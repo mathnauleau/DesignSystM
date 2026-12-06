@@ -6,15 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [Unreleased]
+## [0.2.3] - 2026-12-06
 
-Repository only; the npm package doesn't change.
+### Changed
+- Overline is 16px on screen instead of 14px (`--text-overline-font-size`, `--font-size-overline`: 0.875rem → 1rem). Its print size (12) doesn't change, so neither does the CV.
 
 ### Added
-- Bricolage Grotesque fonts in `resources/font/`, with their licence (OFL).
-- Inter's licence (OFL), next to its fonts.
+- In the repository, not the package: Bricolage Grotesque fonts in `resources/font/`, and the OFL licence for both fonts.
 
 ### Removed
+In the repository, not the package:
 - Montserrat and Product Sans from `resources/font/`: the tokens don't use them.
 - `data/dictionary/foundations.css`, the old hand-written CSS that nothing built.
 - `my-tokens/package-lock.json`: the package has no dependencies.
