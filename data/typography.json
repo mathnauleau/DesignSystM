@@ -1,5 +1,5 @@
 {
-  "$description": "DesignSystM text styles: the single source for every product. One set of roles (display-lg … caption) with two size sets: 'screen' (rem, 1rem = 16px) for web and apps, 'print' (pt, true printed size) for documents like the CV. Role, family, weight, tracking and case are the same in both sets; only size and, for body text, line height change.",
+  "$description": "DesignSystM text styles: the single source for every product. One set of roles (hero … caption) with two size sets: 'screen' (rem, 1rem = 16px) for web and apps, 'print' (pt, true printed size) for documents like the CV. Role, family, weight, tracking and case are the same in both sets; only size and, for body text, line height change.",
 
   "font": {
     "family": {
@@ -34,28 +34,28 @@
     "size": {
       "$type": "dimension",
       "screen": {
-        "display-lg": { "$value": "3.5rem", "$description": "56px" },
-        "display-lg-compact": { "$value": "2.75rem", "$description": "44px. Replaces display-lg under the medium breakpoint (768px), so long titles don't break into one or two words per line." },
+        "hero": { "$value": "3.5rem", "$description": "56px" },
+        "hero-compact": { "$value": "2.75rem", "$description": "44px. Replaces hero under the medium breakpoint (768px), so long titles don't break into one or two words per line." },
         "display": { "$value": "2.5rem", "$description": "40px" },
         "heading-1": { "$value": "2rem", "$description": "32px" },
         "heading-2": { "$value": "1.5rem", "$description": "24px" },
         "heading-3": { "$value": "1.25rem", "$description": "20px" },
         "subtitle": { "$value": "1.25rem", "$description": "20px" },
         "overline": { "$value": "0.875rem", "$description": "14px" },
-        "body-lg": { "$value": "1.5rem", "$description": "24px" },
+        "lead": { "$value": "1.5rem", "$description": "24px" },
         "body": { "$value": "1rem", "$description": "16px" },
         "label": { "$value": "1rem", "$description": "16px" },
         "caption": { "$value": "0.875rem", "$description": "14px" }
       },
       "print": {
-        "display-lg": { "$value": "32pt" },
+        "hero": { "$value": "32pt" },
         "display": { "$value": "24pt" },
         "heading-1": { "$value": "20pt" },
         "heading-2": { "$value": "16pt" },
         "heading-3": { "$value": "12pt" },
         "subtitle": { "$value": "14pt" },
         "overline": { "$value": "12pt" },
-        "body-lg": { "$value": "12pt" },
+        "lead": { "$value": "12pt" },
         "body": { "$value": "10pt" },
         "label": { "$value": "10pt" },
         "caption": { "$value": "8pt" }
@@ -66,9 +66,9 @@
   "text": {
     "$type": "typography",
     "screen": {
-      "display-lg": {
+      "hero": {
         "$description": "Hero headlines",
-        "$value": { "fontFamily": "{font.family.display}", "fontWeight": "{font.weight.extrabold}", "fontSize": "{font.size.screen.display-lg}", "lineHeight": "{font.lineHeight.tight}", "letterSpacing": "{font.letterSpacing.none}" }
+        "$value": { "fontFamily": "{font.family.display}", "fontWeight": "{font.weight.extrabold}", "fontSize": "{font.size.screen.hero}", "lineHeight": "{font.lineHeight.tight}", "letterSpacing": "{font.letterSpacing.none}" }
       },
       "display": {
         "$description": "Page titles",
@@ -92,14 +92,20 @@
         "$description": "Uppercase section labels",
         "$value": { "fontFamily": "{font.family.display}", "fontWeight": "{font.weight.bold}", "fontSize": "{font.size.screen.overline}", "lineHeight": "{font.lineHeight.tight}", "letterSpacing": "{font.letterSpacing.wide}", "textTransform": "{font.textCase.uppercase}" }
       },
-      "body-lg": {
-        "$description": "Lead paragraphs, subheads",
-        "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.light}", "fontSize": "{font.size.screen.body-lg}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
+      "lead-regular": {
+        "$description": "Lead paragraphs: intros and subheads",
+        "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.light}", "fontSize": "{font.size.screen.lead}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
       },
-      "body": {
+      "lead-bold": {
+        "$description": "Emphasis inside a lead paragraph",
+        "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.bold}", "fontSize": "{font.size.screen.lead}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
+      },
+      "body-regular": {
+        "$description": "Running text",
         "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.light}", "fontSize": "{font.size.screen.body}", "lineHeight": "{font.lineHeight.relaxed}", "letterSpacing": "{font.letterSpacing.none}" }
       },
-      "body-strong": {
+      "body-bold": {
+        "$description": "Emphasis inside running text",
         "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.bold}", "fontSize": "{font.size.screen.body}", "lineHeight": "{font.lineHeight.relaxed}", "letterSpacing": "{font.letterSpacing.none}" }
       },
       "label": {
@@ -111,8 +117,8 @@
       }
     },
     "print": {
-      "display-lg": {
-        "$value": { "fontFamily": "{font.family.display}", "fontWeight": "{font.weight.extrabold}", "fontSize": "{font.size.print.display-lg}", "lineHeight": "{font.lineHeight.tight}", "letterSpacing": "{font.letterSpacing.none}" }
+      "hero": {
+        "$value": { "fontFamily": "{font.family.display}", "fontWeight": "{font.weight.extrabold}", "fontSize": "{font.size.print.hero}", "lineHeight": "{font.lineHeight.tight}", "letterSpacing": "{font.letterSpacing.none}" }
       },
       "display": {
         "$description": "CV title",
@@ -136,14 +142,17 @@
         "$description": "CV section headings",
         "$value": { "fontFamily": "{font.family.display}", "fontWeight": "{font.weight.bold}", "fontSize": "{font.size.print.overline}", "lineHeight": "{font.lineHeight.tight}", "letterSpacing": "{font.letterSpacing.wide}", "textTransform": "{font.textCase.uppercase}" }
       },
-      "body-lg": {
-        "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.light}", "fontSize": "{font.size.print.body-lg}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
+      "lead-regular": {
+        "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.light}", "fontSize": "{font.size.print.lead}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
       },
-      "body": {
+      "lead-bold": {
+        "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.bold}", "fontSize": "{font.size.print.lead}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
+      },
+      "body-regular": {
         "$description": "CV contact, summary, role meta, bullets, soft skills",
         "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.light}", "fontSize": "{font.size.print.body}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
       },
-      "body-strong": {
+      "body-bold": {
         "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.bold}", "fontSize": "{font.size.print.body}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
       },
       "label": {
