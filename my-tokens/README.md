@@ -91,9 +91,10 @@ The `font` property can't carry letter spacing or case. Two styles need extra li
 | `--text-heading-3` | Bricolage 600 | 20px | 12 | Section headings, CV role titles |
 | `--text-subtitle` | Bricolage 600, tracked | 20px | 14 | Taglines, CV name |
 | `--text-overline` | Bricolage 700, tracked, uppercase | 14px | 12 | Section labels, CV section headings |
-| `--text-body-lg` | Inter 300 | 24px | 12 | Lead paragraphs |
-| `--text-body` | Inter 300 | 16px | 10 | Running text |
-| `--text-body-strong` | Inter 700 | 16px | 10 | Emphasis |
+| `--text-lead-regular` | Inter 300 | 24px | 12 | Lead paragraphs: intros, subheads |
+| `--text-lead-bold` | Inter 700 | 24px | 12 | Emphasis in a lead paragraph |
+| `--text-body-regular` | Inter 300 | 16px | 10 | Running text |
+| `--text-body-bold` | Inter 700 | 16px | 10 | Emphasis in running text |
 | `--text-label` | Inter 500 | 16px | 10 | Buttons, UI labels |
 | `--text-caption` | Inter 300 | 14px | 8 | Small print |
 
@@ -147,9 +148,12 @@ Use these in components: they switch with the theme. The raw palette they point 
 
 Each alias points at its replacement, e.g. `--space-small: var(--spacing-core-4)`, so you can rename one file at a time. Spacing, radius, motion, breakpoints, font sizes and line heights give exactly the same values as 0.1. The text style shorthands (`--font-heading-1` …) follow the new styles: some weights and line heights change, and `--font-label` becomes the 14px overline.
 
-### From 0.2.0
+### From 0.2.0 and 0.2.1
 
-0.2.1 renames the `display-lg` text style to `hero`: `--text-display-lg` → `--text-hero` (and its `-font-*` variables), `--font-size-display-lg` → `--font-size-hero`. The old names are in `aliases.css`.
+- 0.2.1 renames the `display-lg` text style to `hero`: `--text-display-lg` → `--text-hero`, `--font-size-display-lg` → `--font-size-hero`.
+- 0.2.2 renames the body styles so each size has a regular and a bold weight: `--text-body` → `--text-body-regular`, `--text-body-strong` → `--text-body-bold`, `--text-body-lg` → `--text-lead-regular`, and `--font-size-body-lg` → `--font-size-lead`. It also adds `--text-lead-bold`.
+
+Each style's `-font-*` variables are renamed the same way. The old names are in `aliases.css`.
 
 The aliases are removed in 0.3.0. To find what's left to rename, search your CSS for the names in `aliases.css`.
 

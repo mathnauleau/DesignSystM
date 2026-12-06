@@ -48,7 +48,7 @@ const aliasLines = Object.entries(aliases).map(([name, target]) => {
   if (defined.has(name)) throw new Error(`aliases.json: ${name} is still a token name, it needs no alias`);
   return `  ${name}: ${target.startsWith('--') ? `var(${target})` : target};`;
 });
-const aliasesCss = `${header('Retired names (0.1, and 0.2.0 display-lg), kept working for the 0.2 releases. Import after tokens.css, then rename at your pace: removed in 0.3.0.')}:root {\n${aliasLines.join('\n')}\n}\n`;
+const aliasesCss = `${header('Retired names (0.1, 0.2.0 display-lg, 0.2.1 body styles), kept working for the 0.2 releases. Import after tokens.css, then rename at your pace: removed in 0.3.0.')}:root {\n${aliasLines.join('\n')}\n}\n`;
 
 await writeFile(new URL('tokens.css', pkg), tokensCss);
 await writeFile(new URL('aliases.css', pkg), aliasesCss);

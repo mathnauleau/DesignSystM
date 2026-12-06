@@ -42,7 +42,7 @@
         "heading-3": { "$value": "1.25rem", "$description": "20px" },
         "subtitle": { "$value": "1.25rem", "$description": "20px" },
         "overline": { "$value": "0.875rem", "$description": "14px" },
-        "body-lg": { "$value": "1.5rem", "$description": "24px" },
+        "lead": { "$value": "1.5rem", "$description": "24px" },
         "body": { "$value": "1rem", "$description": "16px" },
         "label": { "$value": "1rem", "$description": "16px" },
         "caption": { "$value": "0.875rem", "$description": "14px" }
@@ -55,7 +55,7 @@
         "heading-3": { "$value": "12pt" },
         "subtitle": { "$value": "14pt" },
         "overline": { "$value": "12pt" },
-        "body-lg": { "$value": "12pt" },
+        "lead": { "$value": "12pt" },
         "body": { "$value": "10pt" },
         "label": { "$value": "10pt" },
         "caption": { "$value": "8pt" }
@@ -92,14 +92,20 @@
         "$description": "Uppercase section labels",
         "$value": { "fontFamily": "{font.family.display}", "fontWeight": "{font.weight.bold}", "fontSize": "{font.size.screen.overline}", "lineHeight": "{font.lineHeight.tight}", "letterSpacing": "{font.letterSpacing.wide}", "textTransform": "{font.textCase.uppercase}" }
       },
-      "body-lg": {
-        "$description": "Lead paragraphs, subheads",
-        "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.light}", "fontSize": "{font.size.screen.body-lg}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
+      "lead-regular": {
+        "$description": "Lead paragraphs: intros and subheads",
+        "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.light}", "fontSize": "{font.size.screen.lead}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
       },
-      "body": {
+      "lead-bold": {
+        "$description": "Emphasis inside a lead paragraph",
+        "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.bold}", "fontSize": "{font.size.screen.lead}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
+      },
+      "body-regular": {
+        "$description": "Running text",
         "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.light}", "fontSize": "{font.size.screen.body}", "lineHeight": "{font.lineHeight.relaxed}", "letterSpacing": "{font.letterSpacing.none}" }
       },
-      "body-strong": {
+      "body-bold": {
+        "$description": "Emphasis inside running text",
         "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.bold}", "fontSize": "{font.size.screen.body}", "lineHeight": "{font.lineHeight.relaxed}", "letterSpacing": "{font.letterSpacing.none}" }
       },
       "label": {
@@ -136,14 +142,17 @@
         "$description": "CV section headings",
         "$value": { "fontFamily": "{font.family.display}", "fontWeight": "{font.weight.bold}", "fontSize": "{font.size.print.overline}", "lineHeight": "{font.lineHeight.tight}", "letterSpacing": "{font.letterSpacing.wide}", "textTransform": "{font.textCase.uppercase}" }
       },
-      "body-lg": {
-        "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.light}", "fontSize": "{font.size.print.body-lg}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
+      "lead-regular": {
+        "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.light}", "fontSize": "{font.size.print.lead}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
       },
-      "body": {
+      "lead-bold": {
+        "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.bold}", "fontSize": "{font.size.print.lead}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
+      },
+      "body-regular": {
         "$description": "CV contact, summary, role meta, bullets, soft skills",
         "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.light}", "fontSize": "{font.size.print.body}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
       },
-      "body-strong": {
+      "body-bold": {
         "$value": { "fontFamily": "{font.family.body}", "fontWeight": "{font.weight.bold}", "fontSize": "{font.size.print.body}", "lineHeight": "{font.lineHeight.normal}", "letterSpacing": "{font.letterSpacing.none}" }
       },
       "label": {
