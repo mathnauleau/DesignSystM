@@ -1,6 +1,15 @@
 {
-  "$description": "Old @mathieu.nauleau/tokens 0.1 names pointing at their 0.2 replacements, shipped as aliases.css so products keep working while they rename. A value starting with -- becomes var(--…); anything else is written as is (no token has that exact value). Remove in 0.3.0.",
+  "$description": "Retired @mathieu.nauleau/tokens names pointing at their replacements, shipped as aliases.css so products keep working while they rename: the 0.1 names, and the 0.2.0 display-lg style renamed to hero in 0.2.1. A value starting with -- becomes var(--…); anything else is written as is (no token has that exact value). Remove in 0.3.0.",
   "aliases": {
+    "--text-display-lg": "--text-hero",
+    "--text-display-lg-font-family": "--text-hero-font-family",
+    "--text-display-lg-font-weight": "--text-hero-font-weight",
+    "--text-display-lg-font-size": "--text-hero-font-size",
+    "--text-display-lg-line-height": "--text-hero-line-height",
+    "--text-display-lg-letter-spacing": "--text-hero-letter-spacing",
+    "--font-size-display-lg": "--font-size-hero",
+    "--font-size-display-lg-compact": "--font-size-hero-compact",
+
     "--base-unit": "--unit-core-base",
 
     "--font-size-12": "calc(var(--unit-core-base) * 3)",
@@ -15,7 +24,7 @@
     "--line-height-medium": "1.3",
     "--line-height-large": "--font-line-height-relaxed",
 
-    "--font-display-1": "--text-display-lg",
+    "--font-display-1": "--text-hero",
     "--font-display-2": "--text-display",
     "--font-heading-1": "--text-heading-1",
     "--font-heading-2": "--text-heading-2",

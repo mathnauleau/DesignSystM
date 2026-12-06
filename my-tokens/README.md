@@ -84,7 +84,7 @@ The `font` property can't carry letter spacing or case. Two styles need extra li
 
 | Style | Font, weight | Web | Print (CV) | Use |
 | --- | --- | --- | --- | --- |
-| `--text-display-lg` | Bricolage 800 | 56px (44px under 768px) | 32 | Hero headlines |
+| `--text-hero` | Bricolage 800 | 56px (44px under 768px) | 32 | Hero headlines |
 | `--text-display` | Bricolage 800 | 40px | 24 | Page titles, CV title |
 | `--text-heading-1` | Bricolage 700 | 32px | 20 | |
 | `--text-heading-2` | Bricolage 700 | 24px | 16 | |
@@ -146,6 +146,10 @@ Use these in components: they switch with the theme. The raw palette they point 
 ```
 
 Each alias points at its replacement, e.g. `--space-small: var(--spacing-core-4)`, so you can rename one file at a time. Spacing, radius, motion, breakpoints, font sizes and line heights give exactly the same values as 0.1. The text style shorthands (`--font-heading-1` …) follow the new styles: some weights and line heights change, and `--font-label` becomes the 14px overline.
+
+### From 0.2.0
+
+0.2.1 renames the `display-lg` text style to `hero`: `--text-display-lg` → `--text-hero` (and its `-font-*` variables), `--font-size-display-lg` → `--font-size-hero`. The old names are in `aliases.css`.
 
 The aliases are removed in 0.3.0. To find what's left to rename, search your CSS for the names in `aliases.css`.
 
