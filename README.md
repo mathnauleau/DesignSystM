@@ -28,21 +28,20 @@ designsystm/
 │   ├── global.json             # Primitives: raw colours, spacing, radius, borders, motion, breakpoints
 │   ├── light.json              # Light theme: semantic colours (text, background, action, ...)
 │   ├── dark.json               # Dark theme: the same names, dark values
-│   ├── typography.json         # Text styles: 12 roles, with screen and print sizes
-│   ├── aliases.json            # Old 0.1 token names → new names (removed in 0.3.0)
+│   ├── typography.json         # Text styles: 13 roles, with screen and print sizes
+│   ├── aliases.json            # Retired token names → new names (removed in 0.3.0)
 │   ├── themes.json             # Theme definitions (light / dark = global + theme)
 │   ├── $metadata.json          # Token set order (Tokens Studio)
 │   ├── build-tokens.mjs        # Builds colours + foundations, one theme at a time
 │   ├── typography.config.mjs   # Style Dictionary config for the text styles
-│   ├── build-package.mjs       # Assembles the npm package in my-tokens/
-│   └── dictionary/             # Old hand-written foundations CSS (not built, outdated)
+│   └── build-package.mjs       # Assembles the npm package in my-tokens/
 │
 ├── my-tokens/       # npm package @mathieu.nauleau/tokens (its CSS and JS are generated)
 │
 ├── components/      # One md file per component spec (start from _template.md)
 │
 ├── resources/       # Brand assets
-│   ├── font/        # Inter, Montserrat, Product Sans
+│   ├── font/        # Inter, Bricolage Grotesque (the two families the tokens use)
 │   └── icon/        # SVG icons + Figma export presets
 │
 ├── doc/             # Guides
