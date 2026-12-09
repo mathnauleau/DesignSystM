@@ -9,3 +9,6 @@ my-tokens/tokens.css
 my-tokens/aliases.css
 my-tokens/cv.css
 my-tokens/js/
+
+# macOS
+.DS_Store
